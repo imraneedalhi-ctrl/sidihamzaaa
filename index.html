@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرسة سيدي حمزة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ================= VARIABLES ================= */
+:root{
+  --ink:#16323A;
+  --ink-soft:#23505C;
+  --paper:#F8F4EB;
+  --paper-2:#EFE6D4;
+  --gold:#D4A24E;
+  --gold-soft:#E7C788;
+  --text:#1F2E33;
+  --muted:#69807F;
+  --line:#E1D7C2;
+
+  --sport:#2F7D5C;
+  --art:#C1543A;
+  --music:#8B5FBF;
+  --science:#2E7DAF;
+  --theatre:#B23A52;
+  --media:#B8860B;
+
+  --radius:18px;
+  --shadow:0 10px 30px -12px rgba(22,50,58,.25);
+  --font-display:'Aref Ruqaa', serif;
+  --font-body:'Tajawal', sans-serif;
+}
+
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+.container{max-width:1180px; margin:0 auto; padding:0 24px;}
+
+/* ================= HEADER ================= */
+.site-header{
+  position:sticky; top:0; z-index:100;
+  background:var(--ink);
+  color:#fff;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+}
+.header-inner{
+  display:flex; align-items:center; justify-content:space-between;
+  max-width:1180px; margin:0 auto; padding:10px 24px;
+  gap:16px;
+}
+.brand{display:flex; align-items:center; gap:12px; flex-shrink:0;}
+.brand-logo{width:52px; height:52px; flex-shrink:0;}
+.brand-text strong{
+  font-family:var(--font-display);
+  font-size:1.45rem; line-height:1.2; display:block; color:var(--gold-soft);
+}
+.brand-text span{font-size:.78rem; color:#CBD9D6; letter-spacing:.5px;}
+
+nav.main-nav{display:flex; align-items:center; gap:4px;}
+.main-nav a, .main-nav .nav-trigger{
+  display:flex; align-items:center; gap:6px;
+  padding:10px 14px; border-radius:10px;
+  font-size:.95rem; font-weight:500; color:#EAEFEE;
+  background:transparent; border:none; transition:.2s;
+  white-space:nowrap;
+}
+.main-nav a:hover, .main-nav .nav-trigger:hover, .main-nav a.active{
+  background:rgba(212,162,78,.18); color:var(--gold-soft);
+}
+.clubs-dropdown{position:relative;}
+.clubs-menu{
+  position:absolute; top:calc(100% + 8px); right:0; min-width:200px;
+  background:#fff; border-radius:12px; box-shadow:var(--shadow);
+  padding:8px; display:none; flex-direction:column; gap:2px;
+  border:1px solid var(--line);
+}
+.clubs-dropdown.open .clubs-menu, .clubs-dropdown:hover .clubs-menu{display:flex;}
+.clubs-menu a{color:var(--text); padding:9px 12px; border-radius:8px; font-size:.92rem;}
+.clubs-menu a:hover{background:var(--paper-2); color:var(--ink);}
+.clubs-menu a .dot{width:9px; height:9px; border-radius:50%; display:inline-block; margin-left:8px;}
+
+.admin-link{
+  display:flex; align-items:center; gap:6px;
+  font-size:.85rem; padding:9px 14px; border-radius:10px;
+  border:1px solid rgba(255,255,255,.18); color:#CBD9D6;
+}
+.admin-link:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+.burger{display:none; background:none; border:none; color:#fff; padding:8px;}
+.burger svg{width:26px; height:26px;}
+
+@media (max-width:880px){
+  nav.main-nav{
+    display:none; position:absolute; top:100%; right:0; left:0;
+    background:var(--ink); flex-direction:column; align-items:stretch;
+    padding:8px 16px 16px; gap:2px; box-shadow:0 12px 24px rgba(0,0,0,.2);
+  }
+  nav.main-nav.open{display:flex;}
+  .clubs-menu{position:static; display:none; background:rgba(255,255,255,.06); box-shadow:none; border:none;}
+  .clubs-menu a{color:#EAEFEE;}
+  .clubs-menu a:hover{background:rgba(212,162,78,.18); color:var(--gold-soft);}
+  .clubs-dropdown.open .clubs-menu{display:flex;}
+  .clubs-dropdown:hover .clubs-menu{display:none;}
+  .clubs-dropdown.open:hover .clubs-menu{display:flex;}
+  .burger{display:block;}
+  .header-inner{position:relative;}
+}
+
+/* ================= HERO ================= */
+.hero{
+  position:relative; overflow:hidden;
+  background:var(--ink);
+  color:#fff;
+  padding:64px 0 80px;
+}
+.hero-inner{
+  position:relative; z-index:2;
+  display:flex; align-items:center; gap:48px; flex-wrap:wrap;
+}
+.hero-text{flex:1 1 380px;}
+.hero-eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  color:var(--gold-soft); font-size:.85rem; letter-spacing:1px;
+  border:1px solid rgba(212,162,78,.4); border-radius:999px;
+  padding:6px 16px; margin-bottom:18px;
+}
+.hero-text h1{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(2.4rem, 6vw, 4.2rem); line-height:1.15;
+  color:#fff; margin-bottom:14px;
+}
+.hero-text h1 span{color:var(--gold-soft);}
+.hero-text p.tagline{font-size:1.15rem; color:#D7E2E0; max-width:520px; margin-bottom:26px;}
+.hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+.btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:13px 26px; border-radius:12px; font-weight:700; font-size:.95rem;
+  border:1px solid transparent; transition:.2s;
+}
+.btn-gold{background:var(--gold); color:var(--ink);}
+.btn-gold:hover{background:var(--gold-soft); transform:translateY(-2px);}
+.btn-outline{border-color:rgba(255,255,255,.35); color:#fff;}
+.btn-outline:hover{border-color:var(--gold); color:var(--gold-soft);}
+
+.hero-emblem{
+  flex:0 0 220px; width:220px; height:220px; margin:0 auto;
+  filter:drop-shadow(0 16px 30px rgba(0,0,0,.35));
+}
+
+/* ================= SECTIONS ================= */
+.section{padding:64px 0;}
+.section-head{margin-bottom:36px; text-align:center;}
+.section-head .eyebrow{
+  font-size:.85rem; letter-spacing:2px; color:var(--gold); font-weight:700; text-transform:uppercase;
+}
+.section-head h2{
+  font-family:var(--font-display); font-size:clamp(1.8rem,4vw,2.6rem);
+  color:var(--ink); margin-top:8px;
+}
+.section-head p{color:var(--muted); max-width:620px; margin:10px auto 0; font-size:1rem;}
+.section-alt{background:var(--paper-2);}
+
+/* About */
+.about-box{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+  padding:36px; box-shadow:var(--shadow); max-width:900px; margin:0 auto;
+  font-size:1.08rem; color:var(--text); white-space:pre-line;
+}
+
+/* Gallery grid */
+.gallery-grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:22px;
+}
+.media-card{
+  background:#fff; border-radius:var(--radius); overflow:hidden;
+  box-shadow:var(--shadow); border:1px solid var(--line);
+  display:flex; flex-direction:column;
+}
+.media-card .media-wrap{aspect-ratio:16/10; background:#0e2126; overflow:hidden; position:relative;}
+.media-card img, .media-card video, .media-card iframe{width:100%; height:100%; object-fit:cover; border:none;}
+.media-card .caption{padding:14px 16px; font-size:.95rem; color:var(--text);}
+.empty-note{
+  text-align:center; color:var(--muted); padding:30px; border:1px dashed var(--line);
+  border-radius:var(--radius); background:#fff;
+}
+
+/* Clubs grid */
+.clubs-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:22px;}
+.club-card{
+  background:#fff; border-radius:var(--radius); padding:28px; text-align:start;
+  border:1px solid var(--line); box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:14px; transition:.25s;
+  border-top:5px solid var(--c);
+}
+.club-card:hover{transform:translateY(-6px);}
+.club-card .icon-wrap{
+  width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+  background:color-mix(in srgb, var(--c) 14%, white);
+}
+.club-card .icon-wrap svg{width:28px; height:28px; stroke:var(--c);}
+.club-card h3{font-family:var(--font-display); font-size:1.5rem; color:var(--ink);}
+.club-card p{color:var(--muted); font-size:.95rem; flex:1;}
+.club-card .go{font-weight:700; color:var(--c); font-size:.92rem; display:flex; align-items:center; gap:6px;}
+
+/* Club page header */
+.club-hero{
+  padding:54px 0; color:#fff; background:var(--c);
+  position:relative; overflow:hidden;
+}
+.club-hero-inner{position:relative; z-index:1; display:flex; align-items:center; gap:20px;}
+.club-hero .icon-wrap{
+  width:74px; height:74px; border-radius:18px; background:rgba(255,255,255,.18);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.club-hero .icon-wrap svg{width:38px; height:38px; stroke:#fff;}
+.club-hero h1{font-family:var(--font-display); font-size:clamp(2rem,5vw,3.2rem);}
+.club-hero p{opacity:.9; margin-top:6px; max-width:560px;}
+.back-link{
+  display:inline-flex; align-items:center; gap:6px; color:var(--ink); font-weight:700;
+  margin-bottom:24px; font-size:.95rem;
+}
+.back-link:hover{color:var(--gold);}
+
+/* ================= FOOTER ================= */
+footer{background:var(--ink); color:#CBD9D6; padding:48px 0 24px;}
+.footer-inner{display:flex; flex-wrap:wrap; gap:36px; justify-content:space-between; align-items:flex-start;}
+.footer-col h4{color:#fff; font-family:var(--font-display); font-size:1.2rem; margin-bottom:12px;}
+.footer-col p{font-size:.92rem; line-height:1.8; max-width:320px;}
+.contact-icons{display:flex; gap:12px; margin-top:14px;}
+.contact-icons a{
+  width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,.08); transition:.2s;
+}
+.contact-icons a:hover{background:var(--gold); }
+.contact-icons a:hover svg{stroke:var(--ink); fill:var(--ink);}
+.contact-icons svg{width:22px; height:22px;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1); margin-top:32px; padding-top:18px;
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.85rem; color:#8FA6A4;
+}
+.footer-bottom a{color:#8FA6A4;}
+.footer-bottom a:hover{color:var(--gold-soft);}
+
+/* ================= ADMIN ================= */
+.admin-wrap{max-width:880px; margin:0 auto;}
+.login-card{
+  max-width:420px; margin:60px auto; background:#fff; border-radius:var(--radius);
+  border:1px solid var(--line); box-shadow:var(--shadow); padding:36px; text-align:center;
+}
+.login-card h2{font-family:var(--font-display); color:var(--ink); margin-bottom:8px; font-size:1.8rem;}
+.login-card p{color:var(--muted); margin-bottom:22px; font-size:.92rem;}
+.field{margin-bottom:16px; text-align:right;}
+.field label{display:block; font-size:.88rem; font-weight:700; color:var(--ink); margin-bottom:6px;}
+.field input, .field textarea{
+  width:100%; padding:11px 14px; border:1px solid var(--line); border-radius:10px;
+  font-family:inherit; font-size:.95rem; background:var(--paper); color:var(--text);
+}
+.field textarea{min-height:110px; resize:vertical;}
+.field input:focus, .field textarea:focus{outline:2px solid var(--gold); border-color:var(--gold);}
+.error-msg{color:#C1543A; font-size:.88rem; margin-top:8px;}
+
+.admin-bar{
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px 24px;
+  margin-bottom:28px; box-shadow:var(--shadow);
+}
+.admin-bar h2{font-family:var(--font-display); color:var(--ink); font-size:1.6rem;}
+.btn-ghost{
+  background:transparent; border:1px solid var(--line); border-radius:10px; padding:10px 18px;
+  font-weight:700; font-size:.9rem; color:var(--ink);
+}
+.btn-ghost:hover{border-color:var(--gold); color:var(--gold);}
+
+.admin-section{
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+  margin-bottom:24px; box-shadow:var(--shadow);
+}
+.admin-section h3{font-family:var(--font-display); color:var(--ink); font-size:1.35rem; margin-bottom:16px;}
+.club-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:24px;}
+.club-tab{
+  padding:10px 18px; border-radius:999px; border:1px solid var(--line); font-weight:700; font-size:.9rem;
+  background:#fff; color:var(--ink);
+}
+.club-tab.active{background:var(--ink); color:var(--gold-soft); border-color:var(--ink);}
+
+.media-row{
+  display:flex; align-items:center; gap:14px; padding:12px; border:1px solid var(--line);
+  border-radius:12px; margin-bottom:10px; background:var(--paper);
+}
+.media-row .thumb{
+  width:64px; height:64px; border-radius:8px; overflow:hidden; flex-shrink:0; background:var(--ink);
+  display:flex; align-items:center; justify-content:center;
+}
+.media-row .thumb img, .media-row .thumb video{width:100%; height:100%; object-fit:cover;}
+.media-row .info{flex:1; min-width:0;}
+.media-row .info .type{font-size:.78rem; color:var(--gold); font-weight:700;}
+.media-row .info .cap{font-size:.9rem; color:var(--text); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.btn-del{
+  background:#FBEAE6; color:#C1543A; border:none; border-radius:8px; padding:8px 14px; font-weight:700; font-size:.85rem;
+}
+.btn-del:hover{background:#C1543A; color:#fff;}
+
+.add-media-form{display:flex; gap:10px; flex-wrap:wrap; align-items:flex-end; margin-top:14px; padding-top:14px; border-top:1px solid var(--line);}
+.add-media-form .field{margin-bottom:0; flex:1 1 180px;}
+.toggle-row{display:flex; gap:8px; margin-bottom:14px;}
+.toggle-btn{
+  padding:8px 16px; border-radius:8px; border:1px solid var(--line); font-size:.88rem; font-weight:700; background:#fff; color:var(--muted);
+}
+.toggle-btn.active{background:var(--ink); color:var(--gold-soft); border-color:var(--ink);}
+.hidden{display:none !important;}
+
+.toast{
+  position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:var(--gold-soft); padding:12px 26px; border-radius:999px;
+  font-weight:700; font-size:.9rem; box-shadow:var(--shadow); opacity:0; transition:.3s; z-index:999; pointer-events:none;
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+@media (max-width:600px){
+  .hero{padding:44px 0 56px;}
+  .hero-inner{flex-direction:column-reverse; text-align:center;}
+  .hero-actions{justify-content:center;}
+  .section{padding:44px 0;}
+  .footer-inner{flex-direction:column;}
+  .add-media-form .field{flex:1 1 100%;}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#home" class="brand">
+      <span class="brand-logo" id="logoSlot"></span>
+      <span class="brand-text">
+        <strong>مدرسة سيدي حمزة</strong>
+        <span>فضاء للتعلم والإبداع</span>
+      </span>
+    </a>
+    <button class="burger" id="burgerBtn" aria-label="القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#home" data-route="home">الرئيسية</a>
+      <div class="clubs-dropdown" id="clubsDropdown">
+        <button class="nav-trigger" id="clubsTrigger">الأندية
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="clubs-menu" id="clubsMenu"></div>
+      </div>
+      <a href="#home#contact" data-route="contact">تواصل معنا</a>
+      <a href="#admin" data-route="admin" class="admin-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        الإدارة
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>مدرسة سيدي حمزة</h4>
+        <p>مؤسسة تعليمية تجمع بين التحصيل الدراسي والأنشطة الموازية، لتنمية شخصية المتعلم في جميع المجالات.</p>
+        <div class="contact-icons" id="contactIcons"></div>
+      </div>
+      <div class="footer-col">
+        <h4>روابط سريعة</h4>
+        <p style="display:flex; flex-direction:column; gap:8px;">
+          <a href="#home">الصفحة الرئيسية</a>
+          <a href="#club-sport">النادي الرياضي</a>
+          <a href="#club-media">النادي الإعلامي</a>
+          <a href="#admin">لوحة تحكم الإدارة</a>
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 مدرسة سيدي حمزة. جميع الحقوق محفوظة.</span>
+      <span>صُمم بحب من أجل أبنائنا الطلبة</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   ICONS
+============================================================ */
+const ICONS = {
+  sport: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`,
+  art: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a9 9 0 1 1 8.5-12 3 3 0 0 1-2.5 4.5h-2a2 2 0 0 0-1.2 3.6c.5.4.8.9.8 1.5a2.4 2.4 0 0 1-3.6 2.4z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="16" cy="8" r="1"/></svg>`,
+  music: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  science: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6L4 18a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3L15 8V2"/><path d="M9 2h6M8 14h8"/></svg>`,
+  theatre: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="11" r="5"/><circle cx="16" cy="11" r="5"/><path d="M5 18c1 1 2 1.5 3 1.5M19 18c-1 1-2 1.5-3 1.5"/><circle cx="6.5" cy="10" r=".5" fill="currentColor"/><circle cx="9.5" cy="10" r=".5" fill="currentColor"/><circle cx="14.5" cy="10" r=".5" fill="currentColor"/><circle cx="17.5" cy="10" r=".5" fill="currentColor"/></svg>`,
+  media: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 8a5 5 0 0 1 0 8M19 5a8.5 8.5 0 0 1 0 14"/></svg>`,
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.6-.8-1.9-.9-.2-.1-.4-.1-.6.1-.2.2-.6.9-.8 1.1-.1.2-.3.2-.5.1-1.5-.7-2.5-1.3-3.5-2.9-.3-.4 0-.4.2-.7.2-.2.3-.4.5-.6.1-.2.1-.4 0-.6-.1-.2-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4-.5 0-1.2.6-1.2 1.7 0 1.8 1.3 3.6 1.5 3.8.2.2 2.2 3.4 5.3 4.6 2.6 1 2.6.6 3.1.6.5-.1 1.6-.7 1.8-1.3.2-.6.2-1.2.1-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>`,
+  facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.5.3v2.3h-1.4c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>`,
+  lock: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V6"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="11 18 5 12 11 6"/></svg>`,
+  logout: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 17l5-5-5-5M21 12H9M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8"/></svg>`,
+};
+
+function logoSVG(){
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- Moroccan arch / gateway -->
+    <path d="M8 96 V46 A42 42 0 0 1 92 46 V96 Z" fill="#16323A" stroke="#D4A24E" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M17 96 V48 A33 33 0 0 1 83 48 V96 Z" fill="none" stroke="#D4A24E" stroke-width="1.4" stroke-opacity=".55"/>
+  </svg>`;
+}
+
+/* ============================================================
+   CLUBS CONFIG
+============================================================ */
+const CLUB_IDS = ['sport','art','music','science','theatre','media'];
+const CLUBS = {
+  sport:   {name:'النادي الرياضي',  short:'رياضة',  color:'var(--sport)',   icon: ICONS.sport,
+    descDefault: 'ينظم النادي الرياضي حصصاً وتداريب أسبوعية في مختلف الألعاب الجماعية والفردية، ويشارك في البطولات المدرسية والجهوية، بهدف تعزيز اللياقة البدنية وروح الفريق والمنافسة الشريفة لدى المتعلمين والمتعلمات.'},
+  art:     {name:'النادي الفني',    short:'فن',     color:'var(--art)',     icon: ICONS.art,
+    descDefault: 'يفتح النادي الفني المجال أمام الطالبات والطلاب لاكتشاف مواهبهم في الرسم والخط والأشغال اليدوية، من خلال ورشات تكوينية ومعارض دورية تعرض إبداعاتهم على باقي مكونات الأسرة التعليمية.'},
+  music:   {name:'النادي الموسيقي', short:'موسيقى', color:'var(--music)',   icon: ICONS.music,
+    descDefault: 'يهدف النادي الموسيقي إلى تعليم العزف على آلات مختلفة والتدريب على الغناء الجماعي والأهازيج التراثية، ويقدّم عروضاً موسيقية في المناسبات الوطنية والاحتفالات المدرسية.'},
+  science: {name:'النادي العلمي',   short:'علوم',   color:'var(--science)', icon: ICONS.science,
+    descDefault: 'ينظم النادي العلمي تجارب وورشات تطبيقية في الفيزياء والكيمياء وعلوم البيئة، ويشارك في المعارض العلمية الجهوية والوطنية لتنمية حب الاستكشاف والابتكار عند المتعلمين.'},
+  theatre: {name:'نادي المسرح',     short:'مسرح',   color:'var(--theatre)', icon: ICONS.theatre,
+    descDefault: 'يدرّب نادي المسرح الطالبات والطلاب على التمثيل والتعبير الجسدي والصوتي، ويقدّم عروضاً مسرحية تتناول قضايا تربوية واجتماعية بأسلوب فني هادف وممتع.'},
+  media:   {name:'النادي الإعلامي', short:'إعلام',  color:'var(--media)',   icon: ICONS.media,
+    descDefault: 'يتولى النادي الإعلامي تغطية أنشطة المدرسة وفعالياتها، وإنتاج محتوى صوتي وبصري، وتدريب الطلاب على مهارات الصحافة المدرسية والإعلام الرقمي بشكل مسؤول.'},
+};
+
+/* ============================================================
+   DEFAULT CONTENT / STATE
+============================================================ */
+const DEFAULTS = {
+  meta:{
+    schoolName:'مدرسة سيدي حمزة',
+    tagline:'فضاء للتعلم والإبداع والتفوق',
+    about:`ترحب مدرسة سيدي حمزة بجميع الطالبات والطلاب في بيئة تربوية وتعليمية متميزة، تجمع بين الجودة الأكاديمية والأنشطة اللامنهجية المتنوعة.
+
+نحرص في مدرستنا على بناء جيل واعٍ ومبدع، من خلال أندية متخصصة (الرياضة، الفن، الموسيقى، العلوم، المسرح، والإعلام) تنمّي مواهب أبنائنا وتفتح أمامهم آفاقاً جديدة للتعلم والتعبير عن الذات.
+
+تابعوا أحدث أخبار وأنشطة المدرسة وأنديتها على هذا الموقع.`,
+    whatsapp:'212600000000',
+    facebook:'https://facebook.com',
+    adminPassword:'SidiHamza2026',
+    logoData:''
+  },
+  home:{ gallery:[] },
+  clubs:{}
+};
+CLUB_IDS.forEach(id=>{ DEFAULTS.clubs[id] = { desc: CLUBS[id].descDefault, gallery: [] }; });
+
+let state = JSON.parse(JSON.stringify(DEFAULTS));
+let isAdmin = false;
+let adminError = '';
+let activeClubTab = CLUB_IDS[0];
+
+/* ============================================================
+   STORAGE
+============================================================ */
+async function loadAll(){
+  try{ const r = await window.storage.get('meta', true); if(r && r.value) state.meta = {...DEFAULTS.meta, ...JSON.parse(r.value)}; }catch(e){}
+  try{ const r = await window.storage.get('home', true); if(r && r.value) state.home = {...DEFAULTS.home, ...JSON.parse(r.value)}; }catch(e){}
+  for(const id of CLUB_IDS){
+    try{ const r = await window.storage.get('club_'+id, true); if(r && r.value) state.clubs[id] = {...DEFAULTS.clubs[id], ...JSON.parse(r.value)}; }catch(e){}
+  }
+}
+async function saveMeta(){ try{ await window.storage.set('meta', JSON.stringify(state.meta), true); showToast('تم حفظ معلومات المدرسة'); }catch(e){ showToast('تعذر الحفظ، حاول مرة أخرى'); } }
+async function saveHome(){ try{ await window.storage.set('home', JSON.stringify(state.home), true); showToast('تم حفظ محتوى الصفحة الرئيسية'); }catch(e){ showToast('تعذر الحفظ، الملف كبير جداً'); } }
+async function saveClub(id){ try{ await window.storage.set('club_'+id, JSON.stringify(state.clubs[id]), true); showToast('تم حفظ محتوى النادي'); }catch(e){ showToast('تعذر الحفظ، الملف كبير جداً'); } }
+
+/* ============================================================
+   HELPERS
+============================================================ */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=>t.classList.remove('show'), 2400);
+}
+
+function youtubeEmbed(url){
+  const m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? `https://www.youtube.com/embed/${m[1]}` : null;
+}
+
+function mediaInner(item){
+  if(item.type === 'image'){
+    return `<img src="${item.src}" alt="${escapeHtml(item.caption||'')}" loading="lazy">`;
+  }
+  const yt = youtubeEmbed(item.src);
+  if(yt) return `<iframe src="${yt}" allowfullscreen loading="lazy"></iframe>`;
+  return `<video src="${item.src}" controls preload="metadata"></video>`;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function galleryHTML(items){
+  if(!items || items.length === 0){
+    return `<div class="empty-note">لا توجد صور أو فيديوهات منشورة حالياً. تابعونا قريباً!</div>`;
+  }
+  return `<div class="gallery-grid">` + items.map(item => `
+    <div class="media-card">
+      <div class="media-wrap">${mediaInner(item)}</div>
+      ${item.caption ? `<div class="caption">${escapeHtml(item.caption)}</div>` : ''}
+    </div>
+  `).join('') + `</div>`;
+}
+
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let {width, height} = img;
+        const max = 1280;
+        if(width > max || height > max){
+          if(width > height){ height = Math.round(height * max / width); width = max; }
+          else { width = Math.round(width * max / height); height = max; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', 0.75));
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   VIEWS
+============================================================ */
+function viewHome(){
+  return `
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <span class="hero-eyebrow">${escapeHtml(state.meta.schoolName)}</span>
+        <h1>أهلاً بكم في <span>مدرسة سيدي حمزة</span></h1>
+        <p class="tagline">${escapeHtml(state.meta.tagline)}</p>
+        <div class="hero-actions">
+          <a href="#home#clubs" class="btn btn-gold">تعرّف على أنديتنا</a>
+          <a href="#home#contact" class="btn btn-outline">تواصل معنا</a>
+        </div>
+      </div>
+      <div class="hero-emblem">${logoSVG()}</div>
+    </div>
+  </section>
+
+  <section class="section" id="news">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">جديد المدرسة</span>
+        <h2>آخر الصور والفيديوهات</h2>
+        <p>تابعوا أبرز اللحظات والأنشطة التي تنظمها مدرستنا وأنديتها المختلفة.</p>
+      </div>
+      ${galleryHTML(state.home.gallery)}
+    </div>
+  </section>
+
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">من نحن</span>
+        <h2>عن المدرسة</h2>
+      </div>
+      <div class="about-box">${escapeHtml(state.meta.about)}</div>
+    </div>
+  </section>
+
+  <section class="section" id="clubs">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">أنشطتنا</span>
+        <h2>الأندية المدرسية</h2>
+        <p>ستة أندية متخصصة تفتح المجال لكل طالب لاكتشاف مواهبه وتنميتها.</p>
+      </div>
+      <div class="clubs-grid">
+        ${CLUB_IDS.map(id => `
+          <a href="#club-${id}" class="club-card" style="--c:${CLUBS[id].color}">
+            <div class="icon-wrap">${CLUBS[id].icon}</div>
+            <h3>${CLUBS[id].name}</h3>
+            <p>${escapeHtml((state.clubs[id].desc||'').slice(0,110))}${(state.clubs[id].desc||'').length>110?'…':''}</p>
+            <span class="go">${ICONS.arrow} اكتشف النادي</span>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">تواصل معنا</span>
+        <h2>نسعد بالتواصل معكم</h2>
+        <p>لأي استفسار أو اقتراح، يمكنكم التواصل معنا عبر القنوات التالية.</p>
+      </div>
+      <div class="contact-icons" style="justify-content:center;">
+        <a href="https://wa.me/${state.meta.whatsapp}" target="_blank" rel="noopener" style="background:var(--paper-2);" title="واتساب">
+          <span style="color:var(--ink); display:flex;">${ICONS.whatsapp}</span>
+        </a>
+        <a href="${state.meta.facebook}" target="_blank" rel="noopener" style="background:var(--paper-2);" title="فيسبوك">
+          <span style="color:var(--ink); display:flex;">${ICONS.facebook}</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  `;
+}
+
+function viewClub(id){
+  const club = CLUBS[id];
+  const data = state.clubs[id];
+  return `
+  <section class="club-hero" style="--c:${club.color}">
+    <div class="container club-hero-inner">
+      <div class="icon-wrap">${club.icon}</div>
+      <div>
+        <h1>${club.name}</h1>
+        <p>صور وفيديوهات وأخبار أنشطة ${club.short} داخل مدرسة سيدي حمزة.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <a href="#home" class="back-link">${ICONS.arrow} رجوع إلى الرئيسية</a>
+      <div class="about-box" style="margin-bottom:36px;">${escapeHtml(data.desc)}</div>
+      <div class="section-head" style="text-align:start; margin-bottom:24px;">
+        <h2 style="font-size:1.8rem;">معرض الصور والفيديوهات</h2>
+      </div>
+      ${galleryHTML(data.gallery)}
+    </div>
+  </section>
+  `;
+}
+
+function viewAdmin(){
+  if(!isAdmin){
+    return `
+    <section class="section">
+      <div class="container">
+        <div class="login-card">
+          <h2>${ICONS.lock} لوحة تحكم الإدارة</h2>
+          <p>الرجاء إدخال كلمة المرور للوصول إلى لوحة التحكم.</p>
+          <form id="loginForm">
+            <div class="field">
+              <label>كلمة المرور</label>
+              <input type="password" id="adminPassInput" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn btn-gold" style="width:100%; justify-content:center;">دخول</button>
+            ${adminError ? `<div class="error-msg">${adminError}</div>` : ''}
+          </form>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  const club = CLUBS[activeClubTab];
+  const cdata = state.clubs[activeClubTab];
+
+  return `
+  <section class="section">
+    <div class="container admin-wrap">
+      <div class="admin-bar">
+        <h2>لوحة تحكم الإدارة</h2>
+        <div style="display:flex; gap:10px;">
+          <a href="#home" class="btn-ghost">عرض الموقع</a>
+          <button class="btn-ghost" id="logoutBtn">${ICONS.logout} تسجيل الخروج</button>
+        </div>
+      </div>
+
+      <!-- معلومات المدرسة -->
+      <div class="admin-section">
+        <h3>معلومات المدرسة العامة</h3>
+        <div class="field">
+          <label>اسم المدرسة</label>
+          <input type="text" id="meta_schoolName" value="${escapeHtml(state.meta.schoolName)}">
+        </div>
+        <div class="field">
+          <label>الشعار التعريفي (يظهر في الصفحة الرئيسية)</label>
+          <input type="text" id="meta_tagline" value="${escapeHtml(state.meta.tagline)}">
+        </div>
+        <div class="field">
+          <label>نص "عن المدرسة"</label>
+          <textarea id="meta_about" style="min-height:160px;">${escapeHtml(state.meta.about)}</textarea>
+        </div>
+        <div class="field">
+          <label>رقم واتساب (بدون + ومع رمز البلد، مثال: 212600000000)</label>
+          <input type="text" id="meta_whatsapp" value="${escapeHtml(state.meta.whatsapp)}">
+        </div>
+        <div class="field">
+          <label>رابط صفحة فيسبوك</label>
+          <input type="text" id="meta_facebook" value="${escapeHtml(state.meta.facebook)}">
+        </div>
+        <div class="field">
+          <label>تغيير كلمة مرور الإدارة</label>
+          <input type="text" id="meta_password" value="${escapeHtml(state.meta.adminPassword)}">
+        </div>
+        <button class="btn btn-gold" id="saveMetaBtn">حفظ معلومات المدرسة</button>
+      </div>
+
+      <!-- محتوى الصفحة الرئيسية -->
+      <div class="admin-section">
+        <h3>محتوى الصفحة الرئيسية (آخر الصور والفيديوهات)</h3>
+        ${adminGalleryHTML('home', state.home.gallery)}
+        ${addMediaFormHTML('home')}
+      </div>
+
+      <!-- الأندية -->
+      <div class="admin-section">
+        <h3>محتوى الأندية</h3>
+        <div class="club-tabs">
+          ${CLUB_IDS.map(cid => `<button class="club-tab ${cid===activeClubTab?'active':''}" data-club-tab="${cid}">${CLUBS[cid].short}</button>`).join('')}
+        </div>
+        <div class="field">
+          <label>وصف ${club.name}</label>
+          <textarea id="club_desc_${activeClubTab}" style="min-height:120px;">${escapeHtml(cdata.desc)}</textarea>
+        </div>
+        <button class="btn btn-gold" id="saveClubDescBtn" data-club="${activeClubTab}" style="margin-bottom:24px;">حفظ وصف النادي</button>
+        <h3 style="margin-top:8px;">معرض ${club.name}</h3>
+        ${adminGalleryHTML('club_'+activeClubTab, cdata.gallery)}
+        ${addMediaFormHTML('club_'+activeClubTab)}
+      </div>
+    </div>
+  </section>`;
+}
+
+function adminGalleryHTML(target, items){
+  if(!items || items.length === 0){
+    return `<div class="empty-note" style="margin-bottom:14px;">لا توجد عناصر منشورة بعد.</div>`;
+  }
+  return items.map((item, idx) => `
+    <div class="media-row">
+      <div class="thumb">${item.type==='image' ? `<img src="${item.src}">` : `<span style="color:#D4A24E; font-size:1.4rem;">▶</span>`}</div>
+      <div class="info">
+        <div class="type">${item.type==='image' ? 'صورة' : 'فيديو'}</div>
+        <div class="cap">${escapeHtml(item.caption || '(بدون وصف)')}</div>
+      </div>
+      <button class="btn-del" data-action="delete-media" data-target="${target}" data-index="${idx}">${ICONS.trash} حذف</button>
+    </div>
+  `).join('');
+}
+
+function addMediaFormHTML(target){
+  return `
+  <div class="toggle-row">
+    <button class="toggle-btn active" data-toggle-type="image" data-target="${target}">إضافة صورة</button>
+    <button class="toggle-btn" data-toggle-type="video" data-target="${target}">إضافة فيديو (رابط)</button>
+  </div>
+  <div class="add-media-form" data-form-image="${target}">
+    <div class="field">
+      <label>اختر صورة من جهازك</label>
+      <input type="file" accept="image/*" id="file_${target}">
+    </div>
+    <div class="field">
+      <label>وصف الصورة (اختياري)</label>
+      <input type="text" id="caption_img_${target}" placeholder="مثال: حفل تكريم الفائزين">
+    </div>
+    <button class="btn btn-gold" data-action="add-image" data-target="${target}">نشر الصورة</button>
+  </div>
+  <div class="add-media-form hidden" data-form-video="${target}">
+    <div class="field">
+      <label>رابط الفيديو (يوتيوب أو رابط ملف فيديو مباشر)</label>
+      <input type="text" id="video_${target}" placeholder="https://www.youtube.com/watch?v=...">
+    </div>
+    <div class="field">
+      <label>وصف الفيديو (اختياري)</label>
+      <input type="text" id="caption_vid_${target}" placeholder="مثال: عرض المسرح المدرسي">
+    </div>
+    <button class="btn btn-gold" data-action="add-video" data-target="${target}">نشر الفيديو</button>
+  </div>
+  `;
+}
+
+/* ============================================================
+   ROUTER / RENDER
+============================================================ */
+function currentRoute(){
+  return (location.hash.replace('#','') || 'home');
+}
+
+function render(){
+  const route = currentRoute();
+  const app = document.getElementById('app');
+  if(route.startsWith('club-')){
+    const id = route.replace('club-','');
+    app.innerHTML = CLUB_IDS.includes(id) ? viewClub(id) : viewHome();
+  } else if(route === 'admin'){
+    app.innerHTML = viewAdmin();
+  } else {
+    app.innerHTML = viewHome();
+  }
+
+  // logo + contact icons + nav (rendered once but re-applied since header is static)
+  document.getElementById('logoSlot').innerHTML = state.meta.logoData
+    ? `<img src="${state.meta.logoData}" style="width:100%; height:100%; object-fit:contain; border-radius:12px;">`
+    : logoSVG();
+
+  document.getElementById('contactIcons').innerHTML = `
+    <a href="https://wa.me/${state.meta.whatsapp}" target="_blank" rel="noopener" title="واتساب">${ICONS.whatsapp}</a>
+    <a href="${state.meta.facebook}" target="_blank" rel="noopener" title="فيسبوك">${ICONS.facebook}</a>
+  `;
+
+  buildClubsMenu();
+  highlightNav();
+  attachViewListeners();
+
+  // close mobile menu after navigation
+  document.getElementById('mainNav').classList.remove('open');
+  document.getElementById('clubsDropdown').classList.remove('open');
+}
+
+function buildClubsMenu(){
+  document.getElementById('clubsMenu').innerHTML = CLUB_IDS.map(id => `
+    <a href="#club-${id}"><span class="dot" style="background:${CLUBS[id].color}"></span>${CLUBS[id].name}</a>
+  `).join('');
+}
+
+function highlightNav(){
+  const route = currentRoute();
+  document.querySelectorAll('.main-nav > a[data-route]').forEach(a=>{
+    a.classList.toggle('active', a.dataset.route === 'home' && route === 'home');
+  });
+}
+
+/* ============================================================
+   EVENT WIRING (per-render listeners)
+============================================================ */
+function attachViewListeners(){
+  // ---- Admin login ----
+  const loginForm = document.getElementById('loginForm');
+  if(loginForm){
+    loginForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const val = document.getElementById('adminPassInput').value;
+      if(val === state.meta.adminPassword){
+        isAdmin = true; adminError = ''; activeClubTab = CLUB_IDS[0];
+      } else {
+        adminError = 'كلمة المرور غير صحيحة، حاول مرة أخرى.';
+      }
+      render();
+    });
+  }
+
+  // ---- Logout ----
+  const logoutBtn = document.getElementById('logoutBtn');
+  if(logoutBtn) logoutBtn.addEventListener('click', ()=>{ isAdmin = false; render(); });
+
+  // ---- Save meta ----
+  const saveMetaBtn = document.getElementById('saveMetaBtn');
+  if(saveMetaBtn) saveMetaBtn.addEventListener('click', async ()=>{
+    state.meta.schoolName = document.getElementById('meta_schoolName').value.trim() || DEFAULTS.meta.schoolName;
+    state.meta.tagline = document.getElementById('meta_tagline').value.trim();
+    state.meta.about = document.getElementById('meta_about').value;
+    state.meta.whatsapp = document.getElementById('meta_whatsapp').value.replace(/[^0-9]/g,'');
+    state.meta.facebook = document.getElementById('meta_facebook').value.trim();
+    state.meta.adminPassword = document.getElementById('meta_password').value.trim() || state.meta.adminPassword;
+    await saveMeta();
+    render();
+  });
+
+  // ---- Club tabs ----
+  document.querySelectorAll('[data-club-tab]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ activeClubTab = btn.dataset.clubTab; render(); });
+  });
+
+  // ---- Save club description ----
+  const saveClubDescBtn = document.getElementById('saveClubDescBtn');
+  if(saveClubDescBtn) saveClubDescBtn.addEventListener('click', async ()=>{
+    const cid = saveClubDescBtn.dataset.club;
+    state.clubs[cid].desc = document.getElementById('club_desc_'+cid).value;
+    await saveClub(cid);
+    render();
+  });
+
+  // ---- Toggle add image / video form ----
+  document.querySelectorAll('[data-toggle-type]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const target = btn.dataset.target;
+      const type = btn.dataset.toggleType;
+      document.querySelectorAll(`[data-toggle-type][data-target="${target}"]`).forEach(b=>b.classList.toggle('active', b===btn));
+      document.querySelector(`[data-form-image="${target}"]`).classList.toggle('hidden', type!=='image');
+      document.querySelector(`[data-form-video="${target}"]`).classList.toggle('hidden', type!=='video');
+    });
+  });
+
+  // ---- Add image ----
+  document.querySelectorAll('[data-action="add-image"]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const target = btn.dataset.target;
+      const fileInput = document.getElementById('file_'+target);
+      const captionInput = document.getElementById('caption_img_'+target);
+      if(!fileInput.files || !fileInput.files[0]){ showToast('الرجاء اختيار صورة أولاً'); return; }
+      showToast('جاري معالجة الصورة...');
+      try{
+        const dataUrl = await compressImage(fileInput.files[0]);
+        const item = {type:'image', src:dataUrl, caption: captionInput.value.trim()};
+        await addMediaItem(target, item);
+        fileInput.value=''; captionInput.value='';
+        render();
+      }catch(e){ showToast('تعذر معالجة الصورة'); }
+    });
+  });
+
+  // ---- Add video ----
+  document.querySelectorAll('[data-action="add-video"]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const target = btn.dataset.target;
+      const urlInput = document.getElementById('video_'+target);
+      const captionInput = document.getElementById('caption_vid_'+target);
+      const url = urlInput.value.trim();
+      if(!url){ showToast('الرجاء إدخال رابط الفيديو'); return; }
+      const item = {type:'video', src:url, caption: captionInput.value.trim()};
+      await addMediaItem(target, item);
+      urlInput.value=''; captionInput.value='';
+      render();
+    });
+  });
+
+  // ---- Delete media ----
+  document.querySelectorAll('[data-action="delete-media"]').forEach(btn=>{
+    btn.addEventListener('click', async ()=>{
+      const target = btn.dataset.target;
+      const idx = parseInt(btn.dataset.index,10);
+      const arr = mediaArrayFor(target);
+      arr.splice(idx,1);
+      await saveMediaFor(target);
+      render();
+    });
+  });
+}
+
+function mediaArrayFor(target){
+  if(target === 'home') return state.home.gallery;
+  const cid = target.replace('club_','');
+  return state.clubs[cid].gallery;
+}
+async function saveMediaFor(target){
+  if(target === 'home') return saveHome();
+  const cid = target.replace('club_','');
+  return saveClub(cid);
+}
+async function addMediaItem(target, item){
+  mediaArrayFor(target).unshift(item);
+  await saveMediaFor(target);
+}
+
+/* ============================================================
+   HEADER NAV (mobile + dropdown)
+============================================================ */
+document.getElementById('burgerBtn').addEventListener('click', ()=>{
+  document.getElementById('mainNav').classList.toggle('open');
+});
+document.getElementById('clubsTrigger').addEventListener('click', (e)=>{
+  e.preventDefault();
+  document.getElementById('clubsDropdown').classList.toggle('open');
+});
+
+/* ============================================================
+   INIT
+============================================================ */
+async function init(){
+  await loadAll();
+  render();
+  window.addEventListener('hashchange', render);
+}
+init();
+</script>
+</body>
+</html>
